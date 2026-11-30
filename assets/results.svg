@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="760" height="330" fill="#fbfaf7"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#1b2a41">Left: accuracy by method. Right: answer less, be right more.</text>
+<text x="20" y="76" fill="#1b2a41">Majority guess</text>
+<rect x="130" y="60" width="37" height="26" fill="#2f6f8f"/>
+<text x="173" y="77" fill="#1b2a41">17%</text>
+<text x="20" y="131" fill="#1b2a41">NB, words</text>
+<rect x="130" y="115" width="136" height="26" fill="#2f6f8f"/>
+<text x="272" y="132" fill="#1b2a41">62%</text>
+<text x="20" y="186" fill="#1b2a41">kNN, n-grams</text>
+<rect x="130" y="170" width="155" height="26" fill="#2f6f8f"/>
+<text x="291" y="187" fill="#1b2a41">70%</text>
+<text x="20" y="241" fill="#1b2a41">NB, n-grams</text>
+<rect x="130" y="225" width="167" height="26" fill="#2f6f8f"/>
+<text x="303" y="242" fill="#1b2a41">76%</text>
+<line x1="450" y1="280" x2="730" y2="280" stroke="#999"/><line x1="450" y1="280" x2="450" y2="90" stroke="#999"/>
+<text x="450" y="302" fill="#555">share of questions answered (0% to 100%)</text>
+<text x="444" y="82" fill="#555">accuracy when answered (50% to 100%)</text>
+<polyline fill="none" stroke="#c2562b" stroke-width="2.5" points="730,178 713,167 680,148 643,123 605,131 578,134 540,111"/>
+<circle cx="730" cy="178" r="3.5" fill="#c2562b"/><text x="730" y="170" font-size="10" fill="#555" text-anchor="middle">0.0</text>
+<circle cx="713" cy="167" r="3.5" fill="#c2562b"/><text x="713" y="159" font-size="10" fill="#555" text-anchor="middle">0.3</text>
+<circle cx="680" cy="148" r="3.5" fill="#c2562b"/><text x="680" y="140" font-size="10" fill="#555" text-anchor="middle">0.4</text>
+<circle cx="643" cy="123" r="3.5" fill="#c2562b"/><text x="643" y="115" font-size="10" fill="#555" text-anchor="middle">0.5</text>
+<circle cx="605" cy="131" r="3.5" fill="#c2562b"/><text x="605" y="123" font-size="10" fill="#555" text-anchor="middle">0.7</text>
+<circle cx="578" cy="134" r="3.5" fill="#c2562b"/><text x="578" y="126" font-size="10" fill="#555" text-anchor="middle">0.8</text>
+<circle cx="540" cy="111" r="3.5" fill="#c2562b"/><text x="540" y="103" font-size="10" fill="#555" text-anchor="middle">0.9</text>
+<text x="20" y="318" font-size="10" fill="#777">5-fold cross-validation on 168 questions (bars: mean of 5 seeds). Point labels = confidence threshold.</text>
+</svg>

@@ -1,0 +1,39 @@
+168 training questions, 6 authorities
+accuracy = 5-fold stratified cross-validation, mean over 5 random seeds
+
+majority baseline                      0.167  (range 0.167-0.167)
+naive Bayes, words cut to 6 letters    0.619  (range 0.571-0.667)
+tf-idf kNN, char 3-5-grams (k=5)       0.704  (range 0.679-0.738)
+naive Bayes, char 3-5-grams            0.758  (range 0.744-0.768)
+
+Held-out set (30 questions written after the model was fixed): accuracy 0.867
+
+Calibration: mean log-loss by temperature (lower = probabilities can be trusted more)
+  temperature  1: 2.629
+  temperature  5: 0.875
+  temperature 10: 0.759
+  temperature 20: 0.940
+
+Chosen model: what happens if it may abstain below a confidence threshold (CV, seed 0)
+threshold  answered  accuracy-when-answered
+     0.00      100%                   76.8%
+     0.30       94%                   79.7%
+     0.40       82%                   84.8%
+     0.50       69%                   91.4%
+     0.60       66%                   91.0%
+     0.70       55%                   89.2%
+     0.80       46%                   88.3%
+     0.90       32%                   94.4%
+
+Most common mix-ups (true -> predicted):
+  Arbetsförmedlingen -> Försäkringskassan: 4
+  Kommunen -> Försäkringskassan: 4
+  Skatteverket -> Försäkringskassan: 3
+  Försäkringskassan -> Kommunen: 3
+  Kommunen -> CSN: 3
+
+Misrouted held-out questions:
+  [Skatteverket -> CSN, 43%] Hur gör jag för att få tillbaka för mycket betald skatt?
+  [Försäkringskassan -> Arbetsförmedlingen, 90%] Jag har varit sjuk i två veckor och arbetsgivaren vill ha intyg
+  [Försäkringskassan -> CSN, 36%] När får jag mitt bostadsbidrag utbetalt?
+  [Försäkringskassan -> Arbetsförmedlingen, 69%] Min dotter har en funktionsnedsättning, vilket stöd finns för familjen?
