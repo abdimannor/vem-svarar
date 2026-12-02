@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica,Arial,sans-serif" font-size="12">
-<rect width="760" height="330" fill="#fbfaf7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="760" height="450" fill="#fbfaf7"/>
 <text x="20" y="26" font-size="15" font-weight="bold" fill="#1b2a41">Left: accuracy by method. Right: answer less, be right more.</text>
 <text x="20" y="76" fill="#1b2a41">Majority guess</text>
 <rect x="130" y="60" width="37" height="26" fill="#2f6f8f"/>
@@ -13,6 +13,13 @@
 <text x="20" y="241" fill="#1b2a41">NB, n-grams</text>
 <rect x="130" y="225" width="167" height="26" fill="#2f6f8f"/>
 <text x="303" y="242" fill="#1b2a41">76%</text>
+<text x="20" y="292" font-size="11" fill="#555">NB, n-grams trained on all 168, tested on:</text>
+<text x="20" y="321" fill="#1b2a41">Held-out A</text>
+<rect x="130" y="305" width="191" height="26" fill="#c2562b"/>
+<text x="327" y="322" fill="#1b2a41">87%</text>
+<text x="20" y="376" fill="#1b2a41">Held-out B</text>
+<rect x="130" y="360" width="160" height="26" fill="#c2562b"/>
+<text x="296" y="377" fill="#1b2a41">73%</text>
 <line x1="450" y1="280" x2="730" y2="280" stroke="#999"/><line x1="450" y1="280" x2="450" y2="90" stroke="#999"/>
 <text x="450" y="302" fill="#555">share of questions answered (0% to 100%)</text>
 <text x="444" y="82" fill="#555">accuracy when answered (50% to 100%)</text>
@@ -24,5 +31,6 @@
 <circle cx="605" cy="131" r="3.5" fill="#c2562b"/><text x="605" y="123" font-size="10" fill="#555" text-anchor="middle">0.7</text>
 <circle cx="578" cy="134" r="3.5" fill="#c2562b"/><text x="578" y="126" font-size="10" fill="#555" text-anchor="middle">0.8</text>
 <circle cx="540" cy="111" r="3.5" fill="#c2562b"/><text x="540" y="103" font-size="10" fill="#555" text-anchor="middle">0.9</text>
-<text x="20" y="318" font-size="10" fill="#777">5-fold cross-validation on 168 questions (bars: mean of 5 seeds). Point labels = confidence threshold.</text>
+<text x="20" y="420" font-size="10" fill="#777">Blue: 5-fold cross-validation on 168 questions, mean of 5 seeds. Orange: A = 30 questions by the author, B = 48 by a second writer.</text>
+<text x="20" y="436" font-size="10" fill="#777">Right: cross-validation, point labels = confidence threshold. No abstention in the bars.</text>
 </svg>

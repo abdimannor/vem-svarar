@@ -1,5 +1,5 @@
 > Hur ansöker jag om studiemedel för nästa termin?
-Troligast: CSN (100%)   [orsak: studiemedel, ansöker, termin]
+Troligast: CSN (100%)   [orsak: studiemedel, termin, nästa]
    alternativ: CSN 100%, Migrationsverket 0%, Kommunen 0%
 
 > Min deklaration är fel, kan jag ändra den i efterhand?
@@ -11,15 +11,15 @@ Troligast: Migrationsverket (100%)   [orsak: uppehållstillstånd, överklaga, a
    alternativ: Migrationsverket 100%, Kommunen 0%, CSN 0%
 
 > Var anmäler jag att gatlyset är trasigt utanför mitt hus?
-Troligast: Kommunen (99%)   [orsak: utanför, anmäler, trasigt]
+Troligast: Kommunen (99%)   [orsak: utanför, trasigt, hus]
    alternativ: Kommunen 99%, Försäkringskassan 0%, Skatteverket 0%
 
 > Jag blir sjukskriven nästa vecka, vad ska jag göra?
-Troligast: Arbetsförmedlingen (65%)   [orsak: sjukskriven, blir, göra]
+Troligast: Arbetsförmedlingen (65%)   [orsak: blir, göra, vecka]
    alternativ: Arbetsförmedlingen 65%, Försäkringskassan 29%, Migrationsverket 2%
 
 > Hur ansöker jag om bygglov för en altan?
-Troligast: Kommunen (87%)   [orsak: bygglov, ansöker, altan]
+Troligast: Kommunen (87%)   [orsak: bygglov, altan, ansöker]
    alternativ: Kommunen 87%, CSN 5%, Migrationsverket 5%
 
 > Vad är meningen med livet?
