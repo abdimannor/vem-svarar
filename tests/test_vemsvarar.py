@@ -23,6 +23,30 @@ class DataTests(unittest.TestCase):
         self.assertEqual(set(counts.values()), {28})
         self.assertEqual(len(set(counts.values())), 1)
 
+    def test_heldout_b_is_balanced_and_every_label_has_an_official_source(self):
+        import csv
+        with open(data.HELDOUT_B_PATH, encoding="utf-8") as f:
+            rows = list(csv.DictReader(f, delimiter="\t"))
+        counts = {}
+        for r in rows:
+            counts[r["authority"]] = counts.get(r["authority"], 0) + 1
+            self.assertTrue(r["source"].startswith("https://"), r)
+        self.assertEqual(counts, {c: 8 for c in set(data.load()[1])})
+
+    def test_out_of_scope_labels_are_outside_the_six_desks(self):
+        _, labels = data.load(data.OUT_OF_SCOPE_PATH)
+        self.assertTrue(labels)
+        self.assertFalse(set(labels) & set(data.load()[1]))
+
+    def test_no_question_appears_in_two_files(self):
+        files = [data.DEFAULT_PATH, data.HELDOUT_PATH, data.HELDOUT_B_PATH, data.OUT_OF_SCOPE_PATH]
+        seen = {}
+        for path in files:
+            for q in data.load(path)[0]:
+                key = q.strip().lower()
+                self.assertNotIn(key, seen, f"{q!r} is in {seen.get(key)} and {path}")
+                seen[key] = path
+
 
 class ModelTests(unittest.TestCase):
     @classmethod
