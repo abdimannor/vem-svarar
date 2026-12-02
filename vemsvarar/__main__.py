@@ -1,12 +1,13 @@
 """Command line: python -m vemsvarar {ask,evaluate,demo}"""
 import argparse
+import json
 import sys
 
 from . import data
 from .evaluate import abstention_curve, accuracy, confusion, cross_validate, log_loss
 from .models import MajorityBaseline, NaiveBayes, TfidfKNN
+from .router import THRESHOLD, format_decision, route
 
-THRESHOLD = 0.50  # below this the tool does not answer; a person should decide
 NGRAMS = (3, 4, 5)
 TEMPERATURE = 10  # chosen by minimising cross-validated log-loss, see `evaluate`
 
@@ -22,21 +23,26 @@ def _train():
 
 
 def answer(model, question, threshold=THRESHOLD):
-    probs = model.predict_proba(question)
-    ranked = sorted(probs.items(), key=lambda kv: kv[1], reverse=True)
-    best, conf = ranked[0]
-    lines = []
-    if conf < threshold:
-        lines.append("Osäker: jag vill inte gissa. Fråga en människa, till exempel kommunens medborgarservice.")
-    else:
-        why = ", ".join(w for w, _ in model.explain(question)) or "-"
-        lines.append(f"Troligast: {best} ({conf:.0%})   [orsak: {why}]")
-    lines.append("   alternativ: " + ", ".join(f"{c} {p:.0%}" for c, p in ranked[:3]))
-    return "\n".join(lines)
+    """Text answer for one question (kept for backwards compatibility; see router.route)."""
+    return format_decision(route(model, question, threshold))
 
 
 def cmd_ask(args):
-    print(answer(_train(), " ".join(args.question), args.threshold))
+    model = _train()
+    if args.question:
+        questions = [" ".join(args.question)]
+    else:  # one question per line on standard input, e.g. a file of questions
+        questions = [line.strip() for line in sys.stdin if line.strip()]
+    for q in questions:
+        d = route(model, q, args.threshold)
+        if args.json:
+            print(json.dumps(d.to_dict(), ensure_ascii=False))
+        else:
+            if len(questions) > 1:
+                print(f"> {q}")
+            print(format_decision(d))
+            if len(questions) > 1:
+                print()
 
 
 def cmd_evaluate(args):
@@ -103,8 +109,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="vemsvarar", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("ask", help="route one question")
-    a.add_argument("question", nargs="+")
+    a.add_argument("question", nargs="*", help="the question; if left out, read one question per line from stdin")
     a.add_argument("--threshold", type=float, default=THRESHOLD)
+    a.add_argument("--json", action="store_true", help="print one JSON object per question")
     a.set_defaults(fn=cmd_ask)
     e = sub.add_parser("evaluate", help="cross-validate and print an honest report")
     e.set_defaults(fn=cmd_evaluate)
