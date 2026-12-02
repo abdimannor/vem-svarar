@@ -1,4 +1,4 @@
-"""Command line: python -m vemsvarar {ask,evaluate,demo}"""
+"""Command line: python -m vemsvarar {ask,evaluate,demo,serve}"""
 import argparse
 import json
 import sys
@@ -159,6 +159,11 @@ def cmd_demo(args):
         print()
 
 
+def cmd_serve(args):
+    from .web import serve
+    serve(_train(), args.host, args.port, args.threshold)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="vemsvarar", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -173,6 +178,11 @@ def main(argv=None):
     d = sub.add_parser("demo", help="run a few example questions")
     d.add_argument("--threshold", type=float, default=THRESHOLD)
     d.set_defaults(fn=cmd_demo)
+    w = sub.add_parser("serve", help="start a small local web page (http://127.0.0.1:8000)")
+    w.add_argument("--host", default="127.0.0.1")
+    w.add_argument("--port", type=int, default=8000)
+    w.add_argument("--threshold", type=float, default=THRESHOLD)
+    w.set_defaults(fn=cmd_serve)
     args = ap.parse_args(argv)
     args.fn(args)
 
