@@ -50,26 +50,36 @@ class NaiveBayes:
         p = self.predict_proba(text)
         return max(p, key=p.get)
 
-    def explain(self, text, top=3):
-        """Whole words that pushed hardest towards the predicted class.
+    def word_scores(self, text, target, against):
+        """Each word's summed log-likelihood advantage for ``target`` over ``against``.
 
-        Each word's score is the summed log-likelihood advantage of its features
-        over the average of the other classes.
+        Positive = the word pushes towards ``target``. Returned in text order,
+        stopwords left out. This is the whole explanation: the model's decision
+        between two classes is the prior difference plus the sum of these numbers
+        (before the temperature is applied).
         """
-        best = self.predict(text)
-        others = [c for c in self.classes if c != best]
-        scored = []
+        out = []
         for word in dict.fromkeys(w.lower() for w in TOKEN.findall(text)):
             if word in STOPWORDS:
                 continue
-            total = 0.0
-            for t in tokenize(word, self.stem_len, stopwords=False, ngrams=self.ngrams):
-                if t in self.vocab:
-                    avg_other = sum(self._log_likelihood(t, c) for c in others) / len(others)
-                    total += self._log_likelihood(t, best) - avg_other
-            scored.append((total, word))
-        scored.sort(reverse=True)
-        return [(w, round(s, 1)) for s, w in scored[:top] if s > 0]
+            total = sum(self._log_likelihood(t, target) - self._log_likelihood(t, against)
+                        for t in tokenize(word, self.stem_len, stopwords=False, ngrams=self.ngrams)
+                        if t in self.vocab)
+            out.append((word, total))
+        return out
+
+    def explain(self, text, top=3):
+        """Words that pushed hardest towards the predicted class *rather than the runner-up*.
+
+        Contrastive on purpose: an officer's question is "why Försäkringskassan and
+        not Arbetsförmedlingen?", so a word only counts as a reason if it favours
+        the winner over the second-best class.
+        """
+        probs = self.predict_proba(text)
+        ranked = sorted(probs, key=lambda c: (-probs[c], c))
+        best, runner_up = ranked[0], ranked[1]
+        scored = sorted(self.word_scores(text, best, runner_up), key=lambda ws: -ws[1])
+        return [(w, round(s, 1)) for w, s in scored[:top] if s > 0]
 
 
 class TfidfKNN:
